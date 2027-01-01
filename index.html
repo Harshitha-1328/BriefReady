@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Intelligent Project Brief Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <h2>BriefReady</h2>
+            <small>INTELLIGENT BRIEF GENERATOR</small>
+        </div>
+    </div>
+    <div class="nav-right">
+        <span class="status-dot"></span>
+        AI Assistant
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">SMART REQUIREMENT ANALYSIS</span>
+        <h1>Turn vague ideas into<br><span>clear project briefs.</span></h1>
+        <p>Transform unstructured client requests into organized requirements, meaningful questions and actionable project briefs.</p>
+    </section>
+
+    <section class="input-card">
+        <div class="section-heading">
+            <div>
+                <span class="step-label">STEP 01</span>
+                <h2>Enter project request</h2>
+                <p>Paste the original message received from your client.</p>
+            </div>
+            <span class="input-icon">✦</span>
+        </div>
+
+        <textarea id="projectRequest" placeholder="Example: I need a modern e-commerce website with login and product display. Complete it quickly..."></textarea>
+
+        <div class="input-footer">
+            <span>✦ Original client request</span>
+            <button id="analyzeBtn" onclick="analyzeRequest()">
+                Analyze Request <span>→</span>
+            </button>
+        </div>
+        <p id="errorMessage" class="error"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+
+<section class="health-dashboard">
+    <div class="section-heading">
+        <div>
+            <span class="step-label">SMART PROJECT INTELLIGENCE</span>
+            <h2>Project health dashboard</h2>
+            <p>Understand how ready your project is before development begins.</p>
+        </div>
+    </div>
+
+    <div class="health-card">
+        <h3>Brief Readiness Score</h3>
+        <div class="readiness-number">
+            <span id="readinessScore">0</span>/100
+        </div>
+        <p id="readinessStatus">Analyzing project readiness...</p>
+    </div>
+
+    <div class="analysis-grid">
+        <div class="analysis-card">
+            <h3>Project Summary</h3>
+            <p><span id="dashboardConfirmed">0</span> Confirmed</p>
+            <p><span id="dashboardUnclear">0</span> Unclear</p>
+            <p><span id="dashboardMissing">0</span> Missing</p>
+        </div>
+
+        <div class="analysis-card">
+            <h3>Smart Risk Detector</h3>
+            <div id="riskList"></div>
+        </div>
+    </div>
+</section>
+
+        <div class="results-heading">
+            <div>
+                <span class="step-label">STEP 02</span>
+                <h2>Requirement analysis</h2>
+                <p>Here is what BriefReady understood from the request.</p>
+            </div>
+            <span id="analysisMode" class="mode-badge"></span>
+        </div>
+
+        <div class="summary-card">
+            <span class="step-label">PROJECT OVERVIEW</span>
+            <h2 id="projectTitle"></h2>
+            <p id="overview"></p>
+        </div>
+
+        <div class="analysis-grid">
+
+            <div class="analysis-card confirmed">
+                <div class="card-heading">
+                    <span class="symbol">✓</span>
+                    <h3>Confirmed</h3>
+                    <span id="confirmedCount" class="count">0</span>
+                </div>
+                <p>Explicitly stated by the client.</p>
+                <div id="confirmedList" class="items"></div>
+            </div>
+
+            <div class="analysis-card unclear">
+                <div class="card-heading">
+                    <span class="symbol">?</span>
+                    <h3>Unclear</h3>
+                    <span id="unclearCount" class="count">0</span>
+                </div>
+                <p>Mentioned but needs clarification.</p>
+                <div id="unclearList" class="items"></div>
+            </div>
+
+            <div class="analysis-card missing">
+                <div class="card-heading">
+                    <span class="symbol">!</span>
+                    <h3>Missing</h3>
+                    <span id="missingCount" class="count">0</span>
+                </div>
+                <p>Important information not provided.</p>
+                <div id="missingList" class="items"></div>
+            </div>
+
+        </div>
+
+        <section class="questions-card">
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">STEP 03</span>
+                    <h2>Questions for the client</h2>
+                    <p>Resolve uncertainties before development begins.</p>
+                </div>
+                <span class="input-icon">?</span>
+            </div>
+            <div id="questionsList"></div>
+        </section>
+
+        <section class="brief-card">
+            <div class="brief-header">
+                <div>
+                    <span class="step-label">STEP 04</span>
+                    <h2>Final project brief</h2>
+                    <p>Review and edit before sharing with the client.</p>
+                </div>
+                <span class="brief-label">EDITABLE DOCUMENT</span>
+            </div>
+
+            <textarea id="finalBrief" rows="16"></textarea>
+
+            <div class="brief-actions">
+                <button class="secondary-btn" onclick="copyBrief()">Copy Brief</button>
+                <button class="primary-btn" onclick="downloadBrief()">Download Brief ↓</button>
+            </div>
+        </section>
+
+        <button class="reset-btn" onclick="resetApp()">+ Analyze another request</button>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>BriefReady</strong> — Understand. Clarify. Deliver.
+    <span>Built for smarter project communication.</span>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
